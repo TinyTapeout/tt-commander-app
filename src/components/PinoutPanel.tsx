@@ -9,9 +9,7 @@ import {
 } from '@suid/material';
 import { createResource, For, Show } from 'solid-js';
 import { selectedDesignAddress } from '~/model/DeviceState';
-import { compareVersions } from '~/model/firmware';
 import { findProject, Project, shuttle } from '~/model/shuttle';
-import { TTBoardDevice } from '~/ttcontrol/TTBoardDevice';
 import { AnalogPinoutTable } from './AnalogPinoutTable';
 
 interface ExtraProjectInfo {
@@ -24,11 +22,7 @@ interface ExtraProjectInfo {
 
 const extraProjectInfo = new WeakMap<Project, ExtraProjectInfo>();
 
-export interface IPinoutPanelProps {
-  device: TTBoardDevice;
-}
-
-export function PinoutPanel(props: IPinoutPanelProps) {
+export function PinoutPanel() {
   const selectedProject = () => findProject(shuttle.projects, selectedDesignAddress());
 
   const [projectInfo] = createResource(async () => {
@@ -101,7 +95,7 @@ export function PinoutPanel(props: IPinoutPanelProps) {
         <AnalogPinoutTable
           analogPins={projectInfo()?.analog_pins ?? []}
           pinout={projectInfo()?.pinout ?? {}}
-          useLetterLabels={compareVersions(props.device.data.version ?? '0.0.0', '3.0.0') >= 0}
+          analogPinLabels={shuttle.analogPinLabels}
         />
       </Show>
     </Stack>

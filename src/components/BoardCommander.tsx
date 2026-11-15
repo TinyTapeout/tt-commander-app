@@ -120,7 +120,7 @@ export function BoardCommander(props: IBreakoutControlProps) {
           <InteractPanel device={props.device} />
         </Show>
         <Show when={activeTab() === 'pinout'}>
-          <PinoutPanel device={props.device} />
+          <PinoutPanel />
         </Show>
         <Show when={activeTab() === 'repl'}>
           <ReplPanel device={props.device} />

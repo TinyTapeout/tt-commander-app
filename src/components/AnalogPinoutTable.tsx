@@ -7,19 +7,11 @@ import { For } from 'solid-js';
 export interface IAnalogPinoutProps {
   pinout: Record<string, string>;
   analogPins: number[];
-  useLetterLabels: boolean;
+  /** Label of each analog pin on the board, by internal analog index. */
+  analogPinLabels: string[];
 }
 
-const letterLabels = ['C', 'D', 'F', 'G', 'J', 'K', 'X', 'W', 'U', 'T', 'R', 'Q'];
-
 export function AnalogPinoutTable(props: IAnalogPinoutProps) {
-  const breakoutPin = (analog: number) => {
-    if (props.useLetterLabels) {
-      return letterLabels[analog] ?? '';
-    }
-    return analog < 6 ? 'A' + analog : 'B' + (analog - 6);
-  };
-
   return (
     <Table>
       <TableHead>
@@ -37,7 +29,7 @@ export function AnalogPinoutTable(props: IAnalogPinoutProps) {
           {([ua, analog]) => (
             <TableRow>
               <TableCell>{ua}</TableCell>
-              <TableCell>{breakoutPin(analog)}</TableCell>
+              <TableCell>{props.analogPinLabels[analog]}</TableCell>
               <TableCell>{analog}</TableCell>
               <TableCell>{props.pinout[`ua[${ua}]`]}</TableCell>
             </TableRow>
